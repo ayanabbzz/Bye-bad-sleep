@@ -1,10 +1,10 @@
-def calculate_average_sleep(sleep_data):
-    if not sleep_data:
+def calculate_average_sleep(sleepdata):
+    if not sleepdata:
         return 0
-    return sum(sleep_data) / len(sleep_data)
+    return sum(sleepdata) / len(sleepdata)
 
-def calculate_total_sleep(sleep_data):
-    return sum(sleep_data)
+def calculate_total_sleep(sleepdata):
+    return sum(sleepdata)
 
 def calculate_suggestedBedtime(sleepGoal, desiredWake, earliestSleep):
     wake = desiredWake.split(":")
@@ -24,3 +24,14 @@ def calculate_suggestedBedtime(sleepGoal, desiredWake, earliestSleep):
     minutes = bedtime % 60
 
     return f"{hours:02d}:{minutes:02d}"
+
+def check_sleepGoal(sleepdata, sleepGoal):
+    average_sleep = calculate_average_sleep(sleepdata)
+
+    if average_sleep < sleepGoal:
+        difference = sleepGoal - average_sleep
+
+        print(f"Your average sleep is {average_sleep:.2f} hours.")
+        print(f"You missed your daily sleep goal by an average of {difference:.2f} hours.")
+    else:
+        print(f"Your average sleep is {average_sleep:.2f} hours, which meets or exceeds your goal of {sleepGoal} hours.")
