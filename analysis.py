@@ -35,3 +35,19 @@ def check_sleepGoal(sleepdata, sleepGoal):
         print(f"You missed your daily sleep goal by an average of {difference:.2f} hours.")
     else:
         print(f"Your average sleep is {average_sleep:.2f} hours, which meets or exceeds your goal of {sleepGoal} hours.")
+
+def display_weeklySummary(sleepdata, sleepGoal, desiredWake, earliestSleep):
+    print("\n--- Your Bye Bad Sleep Weekly Summary ---")
+
+    total = calculate_total_sleep(sleepdata)
+    average = calculate_average_sleep(sleepdata)
+    bedtime = calculate_suggestedBedtime(sleepGoal, desiredWake, earliestSleep)
+
+    print(f"Total weekly sleep: {total:.2f} hours")
+    print(f"Average daily sleep: {average:.2f} hours")
+    print(f"Daily sleep goal: {sleepGoal} hours")
+    print(f"Desired wake-up time: {desiredWake}")
+    print(f"Earliest possible bedtime: {earliestSleep}")
+    print(f"Suggested bedtime: {bedtime}")
+
+    check_sleepGoal(sleepdata, sleepGoal)
