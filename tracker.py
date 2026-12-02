@@ -17,7 +17,7 @@ def get_sleepGoal():
 
 def get_desiredWake():
     while True:
-        desiredWake = input("Enter your desired wake-up time (HH:MM): ")
+        desiredWake = input("Enter your desired wake-up time (HH:MM) in the format from 00:00 to 23:59: ")
 
         try:
             time = desiredWake.split(":")
@@ -43,7 +43,7 @@ def get_desiredWake():
 
 def get_earliestSleep():
     while True:
-        earliestSleep = input("Enter your earliest sleep time (HH:MM): ")
+        earliestSleep = input("Enter your earliest sleep time (HH:MM) in the format from 00:00 to 23:59: ")
 
         try:
             time = earliestSleep.split(":")
@@ -55,7 +55,7 @@ def get_earliestSleep():
             if not time[0].isdigit() or not time[1].isdigit():
                 print("Please enter the time using digits only.")
                 continue 
-            
+
             hours = int(time[0])
             minutes = int(time[1])
 
