@@ -1,3 +1,12 @@
+def get_name():
+    while True:
+        name = input("Enter your name: ").strip()
+
+        if name:
+            return name
+        else:
+        print("Please enter a name: ")
+            
 def get_sleepGoal():
     while True:
         try:
