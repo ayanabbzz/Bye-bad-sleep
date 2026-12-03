@@ -1,7 +1,6 @@
 def get_name():
     while True:
         name = input("Enter your name: ").strip()
-
         if name:
             return name
         else:
@@ -10,9 +9,7 @@ def get_name():
 
 def get_sleepGoal():
     while True:
-        sleepGoal = input(
-            "Enter your sleep goal in whole hours (1 to 24): "
-        )
+        sleepGoal = input("Enter your sleep goal in whole hours (1 to 24): ")
 
         if not sleepGoal.isdigit():
             print("Please enter a valid whole number.")
@@ -20,7 +17,6 @@ def get_sleepGoal():
             return int(sleepGoal)
         else:
             print("Invalid input. Please try again.")
-
 
 def get_desiredWake():
     while True:
