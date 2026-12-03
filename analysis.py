@@ -1,3 +1,7 @@
+DAYS = ["Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday", "Sunday"]
+
+
 def calculate_average_sleep(sleepdata):
     if not sleepdata:
         return 0
@@ -16,38 +20,48 @@ def calculate_suggestedBedtime(sleepGoal, desiredWake, earliestSleep):
     available_minutes = (wake_minutes - earliest_minutes) % 1440
 
     if available_minutes < goal_minutes:
-        print("Your sleep goal cannot be achieved.")
-        return earliestSleep
+        return earliestSleep, False
 
     bedtime = (wake_minutes - goal_minutes) % 1440
     hours = bedtime // 60
     minutes = bedtime % 60
 
-    return f"{hours:02d}:{minutes:02d}"
+    return f"{hours:02d}:{minutes:02d}", True
 
 def check_sleepGoal(sleepdata, sleepGoal):
-    average_sleep = calculate_average_sleep(sleepdata)
+    met = []
+    missed = []
 
-    if average_sleep < sleepGoal:
-        difference = sleepGoal - average_sleep
+    for day, hours in zip(DAYS, sleepdata):
+        if hours >= sleepGoal:
+            met.append(day)
+        else:
+            missed.append((day, sleepGoal - hours))
 
-        print(f"Your average sleep is {average_sleep:.2f} hours.")
-        print(f"You missed your daily sleep goal by an average of {difference:.2f} hours.")
-    else:
-        print(f"Your average sleep is {average_sleep:.2f} hours, which meets or exceeds your goal of {sleepGoal} hours.")
+    return met, missed
 
-def display_weeklySummary(sleepdata, sleepGoal, desiredWake, earliestSleep):
-    print("\n--- Your Bye Bad Sleep Weekly Summary ---")
+def display_weeklySummary(name, sleepdata, sleepGoal, desiredWake, earliestSleep):
+    print(f"\n--- Bye Bad Sleep Weekly Summary for {name} ---")
 
     total = calculate_total_sleep(sleepdata)
     average = calculate_average_sleep(sleepdata)
-    bedtime = calculate_suggestedBedtime(sleepGoal, desiredWake, earliestSleep)
+    bedtime, achievable = calculate_suggestedBedtime(sleepGoal, desiredWake, earliestSleep)
+    met, missed = check_sleepGoal(sleepdata, sleepGoal)
 
-    print(f"Total weekly sleep: {total:.2f} hours")
-    print(f"Average daily sleep: {average:.2f} hours")
-    print(f"Daily sleep goal: {sleepGoal} hours")
-    print(f"Desired wake-up time: {desiredWake}")
-    print(f"Earliest possible bedtime: {earliestSleep}")
-    print(f"Suggested bedtime: {bedtime}")
+    if achievable:
+        print(f"Your schedule allows you to get {sleepGoal:g} hours of sleep per night.")
+    else:
+        print(f"Your schedule does not allow you to get {sleepGoal:g} hours of sleep per night.")
 
-    check_sleepGoal(sleepdata, sleepGoal)
+    print(f"Suggested Bedtime: {bedtime}")
+    print(f"Daily Goal Reached: {', '.join(met) if met else 'None'}")
+
+    if missed:
+        missed_text = ", ".join(f"{day} ({short:g})" for day, short in missed)
+    else:
+        missed_text = "None"
+    print(f"Daily Goal Missed: {missed_text}")
+
+    print(f"Total Sleep Time: {total:g} hours")
+    print(f"Average Sleep Time: {average:.2f} hours")
+    print(f"Days of Goal Achieved: {len(met)} days")
