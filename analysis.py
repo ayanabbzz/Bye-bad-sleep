@@ -42,22 +42,27 @@ def check_sleepGoal(sleepTime, sleepGoal):
             missed_sleepGoal.append((day, sleepGoal - hours))
 
     return met, missed_sleepGoal
-        
-def display_weeklySummary(name, sleepTime, sleepGoal, desiredWake, earliestSleep):
-    print()
-    print(f"{name}'s Weekly Summary".center(40))
 
-    total = calculate_totalSleep(sleepTime)
-    average = calculate_averageSleep(sleepTime)
+def display_suggestedBedtime(sleepGoal, desiredWake, earliestSleep):
     bedtime, reach_sleepGoal = calculate_suggestedBedtime(sleepGoal, desiredWake, earliestSleep)
-    met, missed_sleepGoal = check_sleepGoal(sleepTime, sleepGoal)
 
+    print()
     if reach_sleepGoal:
         print(f"Your schedule allows you to get {sleepGoal:g} hours of sleep per night.")
     else:
         print(f"Your schedule does not allow you to get {sleepGoal:g} hours of sleep per night.")
 
     print(f"Suggested Bedtime: {bedtime}")
+    print()
+
+def display_weeklySummary(name, sleepTime, sleepGoal):
+    print()
+    print(f"{name}'s Weekly Summary".center(40))
+
+    total = calculate_totalSleep(sleepTime)
+    average = calculate_averageSleep(sleepTime)
+    met, missed_sleepGoal = check_sleepGoal(sleepTime, sleepGoal)
+
     print(f"Daily Goal Reached on: {', '.join(met) if met else 'None'}")
 
     if missed_sleepGoal:
